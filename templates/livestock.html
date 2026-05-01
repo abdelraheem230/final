@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    المواشي و الطيور
+{% endblock %}
+
+{% block main %}
+    <div class="py-5">
+        <div class="container">
+            <div class="bg-white p-5 rounded-4 mb-5 text-center shadow-lg ">
+                <h1 class="display-5 fw-bold text-dark">
+                    المواشي و الطيور
+                </h1>
+            </div>
+            {% for livestock in livestocks %}
+                <div class="row align-items-center mb-5 section-fade {{ loop.cycle('', 'flex-md-row-reverse') }}">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <div class="custom-img-container">
+                            <img src="/static/photos/{{ livestock.img }}" alt="{{ livestock.name }}" class="img-fluid rounded-4 custom-shadow">
+                        </div>
+                    </div>
+                    <div class="col-md-6 px-md-5">
+                        <h2 class="fw-bold mb-3 text-success">{{ livestock.name }}</h2>
+                        <p class="text-secondary leading-relaxed">{{ livestock.article }}</p>
+                        <a href="/category/{{ livestock.name }} " class="btn btn-green rounded-pill px-4">استكشف سلالات {{ livestock.name }}</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

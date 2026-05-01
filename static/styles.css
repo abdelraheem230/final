@@ -1,0 +1,284 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    padding-top: 100px;
+    /* ده بيدي مساحة مساوية لطول الناف بار الصغير */
+}
+
+#main-content {
+    /* المسافة دي لازم تكون قد طول الناف بار بتاعك تقريباً */
+    scroll-margin-top: 70px;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+button,
+span:not(.material-symbols-outlined) {
+    font-family: 'Cairo', sans-serif !important;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+}
+
+/* ممكن تدي وزن أتقل للعناوين عشان تبان فخمة */
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-weight: 700;
+}
+
+/* ضبط حجم اللوجو */
+.logo-img {
+    height: 70px;
+    /* جرب 50 أو 60 لحد ما ترتاح */
+    width: auto;
+    object-fit: contain;
+}
+
+/* لون خلفية فخم (أخضر غامق جداً يظهر اللوجو الأبيض) */
+.bg-dark {
+    background-color: #121212 !important;
+    /* أسود مطفي فخم */
+    border-bottom: 3px solid #4F7942;
+}
+
+/* تنسيق الأيقونات داخل الناف بار */
+.nav-link {
+    color: #FFFFFF !important;
+    /* أبيض صريح */
+    font-weight: 500;
+    font-size: 0.69rem;
+    transition: all 0.3s ease;
+    /* عشان النقلة تكون ناعمة */
+    opacity: 0.9;
+    /* لمسة بسيطة عشان ما يبقاش فاقع أوي للنظر */
+}
+
+.nav-link .material-symbols-outlined {
+    font-size: 25px;
+    vertical-align: middle;
+    color: #4F7942;
+    /* ممكن نخلي الأيقونة لوحدها دهبي عشان تكسر اللون الأبيض */
+    margin-right: 8px;
+}
+
+/* تأثير عند الوقوف بالماوس */
+.nav-link:hover {
+    color: #4F7942 !important;
+    /* يتلون بالأخضر الزرعي */
+    opacity: 1;
+    transform: scale(1.05);
+    /* تكبير بسيط جداً للأيقونة والكلمة */
+}
+
+/* تنسيق مجموعة الأيقونات المزدوجة */
+.icon-group {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hover-link {
+    transition: 0.3s;
+}
+
+.hover-link:hover {
+    color: #28a745 !important;
+    /* اللون الأخضر بتاعنا */
+    padding-right: 5px;
+    /* حركة بسيطة كأن اللينك بيتحرك */
+}
+
+.btn-outline-light:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    /* بياض خفيف عشان يبان إنه اتداس عليه */
+    color: #fff !important;
+}
+
+.text-secondary {
+    font-size: 1rem;
+}
+
+/* تنسيق قسم الهيرو */
+.hero-section {
+    position: relative;
+    min-height: 80vh;
+    /* غيرنا height لـ min-height */
+    padding-top: 80px;
+    /* دي المساحة اللي الناف بار واكلها فوق */
+    padding-bottom: 50px;
+    /* مساحة تحت عشان الزرار يتنفس */
+    background-image: url('/static/photos/wo.webp');
+    background-size: cover;
+    background-position: top center;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-section p {
+    margin-bottom: 1.5rem !important;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 60px;
+        /* مساحة أكبر عشان الناف بار في الموبايل */
+    }
+
+    .hero-section {
+        height: auto;
+        /* بنلغي الطول الثابت في الموبايل */
+        min-height: 100vh;
+        padding-top: 30px !important;
+        /* بنزق المحتوى لتحت أكتر عشان ما يستخباش تحت الناف بار */
+        padding-bottom: 50px;
+        background-attachment: scroll;
+        /* عشان الصورة ماتتحركش مع الاسكرول في الموبايل وتقلل الأداء */
+        background-position: center center;
+        /* يخلي نص الصورة هو اللي باين */
+    }
+
+    .display-3 {
+        font-size: 2rem !important;
+        /* نصغر حجم العنوان الكبير عشان ما ياخدش مساحة عملاقة */
+    }
+
+    .lead {
+        font-size: 1rem !important;
+        /* نصغر الكلام اللي تحت العنوان */
+    }
+
+    .nav-link {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        /* البداية من اليمين عشان الموقع RTL */
+        padding-right: 15px !important;
+        /* مسافة موحدة من الجنب */
+    }
+
+    .nav-link .material-symbols-outlined {
+        font-size: 28px !important;
+        /* كبرنا الحجم شوية للموبايل */
+        width: 30px;
+        /* توحيد العرض عشان الكلام يبدأ من نفس النقطة */
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-left: 10px !important;
+        /* مسافة ثابتة بين الأيقونة والكلام */
+        margin-right: 0 !important;
+    }
+
+    .bg-white {
+        padding: 2rem !important;
+        /* بدل p-5 */
+    }
+
+    h1.display-5 {
+        font-size: 1.5rem;
+        /* صغر الخط شوية */
+    }
+}
+
+/* طبقة الـ Overlay عشان نرجع جو المزرعة من غير ما نضحي بالوضوح */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(13, 26, 21, 0.4));
+    /* دمج الأسود مع الأخضر الغامق */
+}
+
+/* تأثيرات الظهور (Animations) */
+.fade-in {
+    animation: fadeInUp 1s ease-out;
+}
+
+.fade-in-delay {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.fade-in-delay-2 {
+    animation: fadeInUp 2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-green {
+    background-color: #D4AF37 !important;
+    color: #FFFFFF !important;
+    /* الكتابة بالأبيض عشان تليق مع الأخضر */
+    border: none !important;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* تصغير الحجم */
+.btn-green.rounded-pill {
+    border-radius: 50px !important;
+    font-size: 0.9rem;
+    /* صغرنا الخط */
+    padding: 10px 30px !important;
+    /* صغرنا الهامش الداخلي (الطول والعرض) */
+}
+
+/* تأثير الـ Hover */
+.btn-green:hover {
+    background-color: #3E6634 !important;
+    /* درجة أغمق سنة لما تقف عليه */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-outline-light,
+.btn-green {
+    transition: all 0.3s ease !important;
+    /* دي اللي بتخلي الحركة ناعمة وهي طالعة وهي نازلة */
+}
+
+.form-control:focus {
+    border-color: #198754 !important;
+    /* لون بوتستراب الأخضر */
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+    /* ضل أخضر خفيف */
+}
+
+/* تصغير خط البليس هولدر في الشاشات الكبيرة لو الخانة ضيقة */
+@media (min-width: 992px) {
+    .form-control::placeholder {
+        font-size: clamp(0.75rem, 1vw, 0.9rem);
+        /* بيصغر ويكبر أوتوماتيك حسب المساحة */
+        white-space: nowrap;
+        /* يمنع الكلمة تنزل سطر جديد وتختفي */
+    }
+}

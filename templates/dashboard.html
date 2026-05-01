@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card shadow-lg border-0 rounded-4">
+                    <div class="card-header bg-success text-white text-center py-3 rounded-top-4">
+                        <h4 class="mb-0 fw-bold">إضافة عنصر جديد للمزرعة</h4>
+                    </div>
+
+                    <div class="card-body p-4">
+                        <form action="/dashboard" method="POST" enctype="multipart/form-data">
+
+                            <div class="form-floating mb-3">
+                                <input type="text" autocomplete="off" class="form-control" name="name" id="nameInput" placeholder="اسم العنصر" required>
+                                <label for="nameInput">اسم العنصر</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <select class="form-select" name="type" id="typeSelect" required>
+                                    <option disabled selected value="">اختر النوع</option>
+                                    {% for type in types_farm %}
+                                        <option value="{{ type }}">{{ type }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label for="typeSelect">نوع العنصر</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <textarea class="form-control" name="article" id="articleTextarea" placeholder="مقال عن العنصر" style="height: 120px"></textarea>
+                                <label for="articleTextarea">وصف العنصر</label>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold text-muted small">صورة العنصر 🖼️</label>
+                                <input type="file" class="form-control" name="image" accept="image/*" required>
+                                <div class="form-text">يفضل صور عالية الجودة لنتائج أفضل.</div>
+                            </div>
+
+                            <button type="submit" class="btn btn-success w-100 py-3 rounded-3 fw-bold shadow-sm">
+                                إضافة ✅
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
